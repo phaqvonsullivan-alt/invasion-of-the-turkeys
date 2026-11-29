@@ -3430,6 +3430,17 @@
       }
       .hub-avatar svg { display: block; width: 100%; height: 100%; }
       .hub-id-text { display: flex; flex-direction: column; min-width: 0; flex: 1 1 auto; }
+      /* v85 PLAYER PROFILES — first-run name gate + initials prompt */
+      .name-gate { position: fixed; inset: 0; z-index: 9000; display: flex; align-items: center; justify-content: center; background: rgba(24,8,4,.72); padding: 18px; }
+      .name-gate[hidden] { display: none; }
+      .name-gate-card { background: linear-gradient(180deg, #4a2c14, #33200f); border: 3px solid #c9962e; border-radius: 18px; box-shadow: 0 18px 50px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,220,150,.35); max-width: 430px; width: 100%; padding: 22px 20px 18px; text-align: center; }
+      .name-gate-title { font-family: var(--font-display); font-weight: 400; font-size: 24px; letter-spacing: .03em; color: #ffd968; text-shadow: 0 2px 0 rgba(90,20,8,.65); margin: 0 0 8px; }
+      .name-gate-text { color: #f3e2c2; font-size: 14.5px; line-height: 1.45; margin: 0 0 14px; }
+      .name-gate-input { width: 100%; box-sizing: border-box; font-size: 19px; font-weight: 700; text-align: center; padding: 11px 10px; border-radius: 12px; border: 2px solid #c9962e; background: #fff8ea; color: #40260d; margin: 0 0 12px; }
+      .name-gate-input.initials-input { font-size: 26px; letter-spacing: .35em; text-transform: uppercase; }
+      .name-gate-btn { width: 100%; font-family: var(--font-display); font-size: 18px; letter-spacing: .03em; padding: 12px 10px; border-radius: 12px; border: 2px solid #7a4d12; background: linear-gradient(180deg, #ffd968, #f0a832); color: #4a2403; cursor: pointer; box-shadow: 0 4px 0 #7a4d12; }
+      .name-gate-btn:active { transform: translateY(2px); box-shadow: 0 2px 0 #7a4d12; }
+      .name-gate-skip { margin-top: 10px; background: none; border: none; color: #e8cf9f; font-size: 13.5px; text-decoration: underline; cursor: pointer; }
       .hub-name { font-family: var(--font-display); font-weight: 400; font-size: 26px; letter-spacing: .04em; color: #fff3d6; text-shadow: 0 2px 0 rgba(90,20,8,.6); line-height: 1.05; }
       .hub-id { font-size: 12.5px; font-weight: 800; letter-spacing: .1em; color: #ffd98a; margin-top: 2px; }
       .hub-level { font-size: 13.5px; font-weight: 800; color: #ffe9c2; margin-top: 2px; }
@@ -4225,7 +4236,7 @@
         <h2>The game didn't finish loading</h2>
         <p>Something on this device stopped the first screen from appearing. Your saved progress is still on this device — a reload usually clears it.</p>
         <p class="boot-note" id="bootCrumbLine" hidden></p>
-        <p class="boot-build" id="bootBuildStamp">BUILD v84 · NOV 27, 2026 · 10:02 PM EST</p>
+        <p class="boot-build" id="bootBuildStamp">BUILD v85 · NOV 28, 2026 · 9:43 PM EST</p>
         <button class="boot-btn" id="bootReloadBtn" type="button">↻ Reload Game</button>
         <button class="boot-btn danger" id="bootResetBtn" type="button">Erase save &amp; reload (last resort)</button>
         <p class="boot-note">Only erase the save if reloading doesn't help — erasing can't be undone.</p>
@@ -4284,7 +4295,7 @@
       <div class="splash-loading" aria-hidden="true"><i></i></div>
       <button class="splash-start" id="btnSplashStart" type="button">▶ TAP TO START</button>
       <p class="splash-ver">12 LEVELS · 12 BOSSES · ONE CRANBERRY CANNON</p>
-      <p class="splash-build" id="splashBuildStamp">BUILD v84 · NOV 27, 2026 · 10:02 PM EST</p>
+      <p class="splash-build" id="splashBuildStamp">BUILD v85 · NOV 28, 2026 · 9:43 PM EST</p>
       <!-- Transition breadcrumb readout: filled by the main script
            ONLY when the previous START never reached running
            gameplay — the surviving diagnostic from a dead start. -->
@@ -4355,7 +4366,7 @@
                  credits, help all live inside there now). -->
             <button class="player-badge" id="btnPlayerProfile" type="button" aria-label="Open your profile — WarKing">
               <span class="player-avatar" id="playerAvatar" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false"><g><ellipse cx="24" cy="13" rx="4.6" ry="10.5" fill="#c98a3d"/><ellipse cx="24" cy="13" rx="4.6" ry="10.5" fill="#8a5a2a" transform="rotate(-38 24 24)"/><ellipse cx="24" cy="13" rx="4.6" ry="10.5" fill="#a5692f" transform="rotate(38 24 24)"/><ellipse cx="24" cy="13" rx="4.6" ry="10.5" fill="#6e4520" transform="rotate(-19 24 24)"/><ellipse cx="24" cy="13" rx="4.6" ry="10.5" fill="#a5692f" transform="rotate(19 24 24)"/><circle cx="17" cy="6.5" r="1.7" fill="#f7e3bd"/><circle cx="31" cy="6.5" r="1.7" fill="#f7e3bd"/><circle cx="24" cy="4.6" r="1.7" fill="#f7e3bd"/></g><circle cx="24" cy="29" r="10.5" fill="#b08954"/><path d="M14.1 25.2 Q24 17.6 33.9 25.2 L33.9 21.4 Q24 14.2 14.1 21.4 Z" fill="#b23a2e"/><circle cx="34.6" cy="21.8" r="2.1" fill="#93301f"/><path d="M35.8 23.2 L38.6 27.4 L34.9 26.6 Z" fill="#b23a2e"/><circle cx="20.1" cy="28.6" r="2.7" fill="#fff7e8"/><circle cx="27.9" cy="28.6" r="2.7" fill="#fff7e8"/><circle cx="20.4" cy="28.9" r="1.35" fill="#241408"/><circle cx="27.6" cy="28.9" r="1.35" fill="#241408"/><circle cx="20.9" cy="28.3" r="0.5" fill="#ffffff"/><circle cx="28.1" cy="28.3" r="0.5" fill="#ffffff"/><polygon points="24,31.2 20.6,33.8 27.4,33.8" fill="#e8a94c" stroke="#c97b24" stroke-width="0.7"/><ellipse cx="28.6" cy="35.6" rx="1.7" ry="2.9" fill="#c22f3d" transform="rotate(14 28.6 35.6)"/><circle cx="17.6" cy="32.6" r="1.6" fill="rgba(224,104,79,.45)"/><circle cx="30.4" cy="32.6" r="1.6" fill="rgba(224,104,79,.45)"/></svg></span>
-              <span class="player-meta"><b>WarKing</b><span class="player-lv" id="shellLevel">Lv 1 · Farm Recruit</span><span class="xp-track" aria-hidden="true"><i id="shellXpFill"></i></span></span>
+              <span class="player-meta"><b id="shellPlayerName">Player</b><span class="player-lv" id="shellLevel">Lv 1 · Farm Recruit</span><span class="xp-track" aria-hidden="true"><i id="shellXpFill"></i></span></span>
             </button>
             <div class="shell-right">
               <button class="shell-icon chest-btn" id="btnShellChests" type="button" aria-label="Harvest Chests" title="Harvest Chests">🎁<span class="chest-count" id="chestCountBadge" hidden>0</span><span class="chest-dot" id="chestDot" hidden></span></button>
@@ -4661,7 +4672,7 @@
             <span class="hub-avatar" id="hubAvatar" aria-hidden="true"></span>
             <div class="hub-id-text">
               <span class="hub-kicker">★ MAIN CHARACTER</span>
-              <b class="hub-name">WarKing</b>
+              <b class="hub-name" id="hubPlayerName">Player</b>
               <span class="hub-id" id="hubPlayerId">PLAYER ID · WK-000000</span>
               <span class="hub-level" id="hubLevelLine">Account Level 1 · Farm Recruit</span>
               <span class="xp-track hub-xp" aria-hidden="true"><i id="hubXpFill"></i></span>
@@ -4691,7 +4702,7 @@
             <div class="profile-id-card">
               <span class="profile-id-avatar" id="hubProfileCardAvatar" aria-hidden="true"></span>
               <div class="profile-id-text">
-                <b>WarKing</b>
+                <b id="hubCardName">Player</b>
                 <span id="hubProfileCardMeta">PLAYER ID · WK-000000</span>
                 <span class="profile-id-iconname" id="hubProfileCardIconName">🦃 Classic Turkey — your main character</span>
               </div>
@@ -4722,7 +4733,7 @@
 
           <div class="hub-sec" id="hubSec-story">
             <h3><span class="hub-medallion med-story" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false"><path d="M10 8c5-2.4 9-2.4 14 .6 5-3 9-3 14-.6v30c-5-2.4-9-2.4-14 .6-5-3-9-3-14-.6Z" fill="#fff3d6" stroke="#4a2c10" stroke-width="2.4" stroke-linejoin="round"/><path d="M24 8.6v30" stroke="#c98a3d" stroke-width="2.2"/><path d="M14 15c3-1 5-1 7 .2M14 22c3-1 5-1 7 .2M27 15.2c2-1.2 4-1.2 7-.2M27 22.2c2-1.2 4-1.2 7-.2" stroke="#a5692f" stroke-width="1.8" stroke-linecap="round" fill="none"/><path d="M33 29l4.5 7V27.5z" fill="#b23a2e"/></svg></span>Story</h3>
-            <p>The turkeys have had enough. Tired of being the main course, the flocks of Earth rise as one — wave after wave across <b>12 chapters</b>, from the barnyard to the Final Feast, every flock stranger than the last, all answering to one Emperor. You are Earth's last line of defense, and the cranberry cannon is loaded. Pluck them all, WarKing.</p>
+            <p>The turkeys have had enough. Tired of being the main course, the flocks of Earth rise as one — wave after wave across <b>12 chapters</b>, from the barnyard to the Final Feast, every flock stranger than the last, all answering to one Emperor. You are Earth's last line of defense, and the cranberry cannon is loaded. Pluck them all, <span id="hubStoryName">defender</span>.</p>
             <div id="hubStoryList"></div>
             <div class="story-row cine"><b>🎬 Opening Cinematic — The Invasion Begins</b><span>🔒 Coming soon — the replay unlocks here the moment the cinematic lands. Watching story scenes never pays rewards.</span></div>
           </div>
@@ -5133,6 +5144,7 @@
       var accountXp = 0;          // lifetime account XP (gameplay only)
       var xpBackfilled = false;   // one-time backfill guard (see backfillAccountXp)
       var xpLive = false;         // XP awards arm only after load + backfill, so silent load-time grants never double-pay
+      var playerName = "";        // v85 PLAYER PROFILES: this player's OWN name, chosen at first run — never a baked-in default
       var playerId = "";          // persistent "WK-######", generated once
       var profileIcon = "turkey"; // chosen Profile Hub avatar icon id
       var volMaster = 1, volMusic = 1, volSfx = 1; // 0..1 channel volumes (hub Settings)
@@ -5489,7 +5501,7 @@
             featherBalance: featherBalance,
             ownedSkins: ownedSkins, equippedSkin: equippedSkin,
             achievementsUnlocked: achievementsUnlocked, achievementsSeen: achievementsSeen, stats: stats,
-            accountXp: accountXp, xpBackfilled: xpBackfilled, playerId: playerId, profileIcon: profileIcon,
+            accountXp: accountXp, xpBackfilled: xpBackfilled, playerName: playerName, playerId: playerId, profileIcon: profileIcon,
             volMaster: volMaster, volMusic: volMusic, volSfx: volSfx,
             gfxQuality: gfxQuality, uiTheme: uiTheme, lastPlayedAt: lastPlayedAt, fsAuto: fsAuto
           }));
@@ -5592,6 +5604,7 @@
         if (typeof data.accountXp === "number") accountXp = Math.max(0, Math.floor(data.accountXp));
         if (typeof data.xpBackfilled === "boolean") xpBackfilled = data.xpBackfilled;
         if (typeof data.playerId === "string" && data.playerId) playerId = data.playerId;
+        if (typeof data.playerName === "string") playerName = data.playerName.slice(0, 16);
         if (typeof data.profileIcon === "string" && PROFILE_ICONS.some(function (d) { return d.id === data.profileIcon; })) profileIcon = data.profileIcon;
         if (typeof data.volMaster === "number") volMaster = clamp(data.volMaster, 0, 1);
         if (typeof data.volMusic === "number") volMusic = clamp(data.volMusic, 0, 1);
@@ -5614,15 +5627,17 @@
         if (runRecorded || score <= 0) return;
         runRecorded = true;
         bestScore = Math.max(bestScore, score);
-        leaderboard.push({
-          score: score, level: levelIdx + 1, result: resultLabel,
+        var newEntry = {
+          score: score, level: levelIdx + 1, result: resultLabel, who: initialsFor(playerName),
           date: new Date().toLocaleDateString(undefined, { month: "short", day: "numeric" })
-        });
+        };
+        leaderboard.push(newEntry);
         leaderboard.sort(function (a, b) { return b.score - a.score; });
         leaderboard = leaderboard.slice(0, 10);
         saveGame();
         renderBoard();
         renderMenu();
+        if (leaderboard.indexOf(newEntry) >= 0) showInitialsGate(newEntry);
       }
       function earnCoins(n, x, y) {
         n = Math.round(n * diffNow().coins); coins += n; coinsThisRun += n; totalCoinsEarned += n;
@@ -13345,7 +13360,7 @@
           var sc = document.createElement("span"); sc.className = "lb-score";
           sc.textContent = en.score.toLocaleString();
           var meta = document.createElement("span"); meta.className = "lb-meta";
-          meta.textContent = en.result + (en.date ? " · " + en.date : "");
+          meta.textContent = (en.who ? en.who + " · " : "") + en.result + (en.date ? " · " + en.date : "");
           row.appendChild(rank); row.appendChild(sc); row.appendChild(meta);
           el.appendChild(row);
         });
@@ -15435,8 +15450,56 @@
         }
         try { drawSplashArt(0); } catch (e) { /* one bad first paint must not kill the splash wiring below — the main loop keeps repainting the splash every frame */ }
       })();
+      /* ---------- v85 PLAYER PROFILES ----------
+         Every player makes their OWN name and starts from zero.
+         The name lives in the save (playerName); a save without one
+         is asked ONCE, at the splash, and every other field of that
+         save is left exactly as it was. No name is ever pre-filled
+         with anybody else's. */
+      function displayName() { return playerName ? playerName : "Player"; }
+      function initialsFor(name) {
+        var t = (name || "").replace(/[^A-Za-z0-9]/g, "").toUpperCase();
+        return t ? (t + "ACE").slice(0, 3) : "NEW";
+      }
+      function showNameGate() {
+        var g = document.getElementById("nameGate"); if (!g) return;
+        g.hidden = false;
+        var inp = document.getElementById("nameGateInput");
+        if (inp) { inp.value = ""; setTimeout(function () { try { inp.focus(); } catch (e) {} }, 60); }
+      }
+      function hideNameGate() { var g = document.getElementById("nameGate"); if (g) g.hidden = true; }
+      function submitNameGate() {
+        var inp = document.getElementById("nameGateInput");
+        var v = inp ? inp.value.trim().slice(0, 16) : "";
+        if (!v) { if (inp) { inp.placeholder = "Type your name first…"; inp.focus(); } return; }
+        playerName = v;
+        if (!playerId) playerId = genPlayerId();
+        saveGame();
+        renderProfileChrome();
+        hideNameGate();
+        dismissSplash();
+      }
+      var pendingInitialsEntry = null;
+      function showInitialsGate(en) {
+        pendingInitialsEntry = en;
+        var g = document.getElementById("initialsGate"); if (!g) return;
+        var inp = document.getElementById("initialsInput");
+        if (inp) inp.value = en.who || initialsFor(playerName);
+        g.hidden = false;
+      }
+      function closeInitialsGate() {
+        var g = document.getElementById("initialsGate"); if (g) g.hidden = true;
+        pendingInitialsEntry = null;
+      }
+      function submitInitialsGate() {
+        var inp = document.getElementById("initialsInput");
+        var v = inp ? inp.value.replace(/[^A-Za-z0-9]/g, "").toUpperCase().slice(0, 3) : "";
+        if (pendingInitialsEntry && v) { pendingInitialsEntry.who = v; saveGame(); renderBoard(); }
+        closeInitialsGate();
+      }
       function dismissSplash() {
         if (!splashVisible) return;
+        if (!playerName) { showNameGate(); return; }
         crumb("splash-dismissed");
         splashVisible = false;
         /* AUTOMATIC FULLSCREEN: the TAP TO START tap lands here
@@ -15455,6 +15518,17 @@
         syncShellChrome();
       }
       document.getElementById("btnSplashStart").addEventListener("click", function (ev) { ev.stopPropagation(); dismissSplash(); });
+      /* The gate markup sits after this script in the document, so
+         its buttons only exist once parsing finishes — wire them on
+         DOMContentLoaded. (Wiring them inline threw on null and
+         aborted the rest of boot — caught in the v85 harness run.) */
+      document.addEventListener("DOMContentLoaded", function () {
+        document.getElementById("btnNameGateGo").addEventListener("click", function (ev) { ev.stopPropagation(); submitNameGate(); });
+        document.getElementById("nameGateInput").addEventListener("keydown", function (ev) { if (ev.key === "Enter") submitNameGate(); });
+        document.getElementById("btnInitialsGo").addEventListener("click", function (ev) { ev.stopPropagation(); submitInitialsGate(); });
+        document.getElementById("btnInitialsSkip").addEventListener("click", function (ev) { ev.stopPropagation(); closeInitialsGate(); });
+        document.getElementById("initialsInput").addEventListener("keydown", function (ev) { if (ev.key === "Enter") submitInitialsGate(); });
+      });
       /* Refresh (WarKing's ask): the splash corner ↻ and the
          settings-popover entry both reload the page — his way out
          if the game ever freezes or blanks. Reload only; the
@@ -15696,6 +15770,10 @@
           var hn = document.getElementById("hubIconName"); if (hn) hn.textContent = "🦃 " + iconName;
           var cn = document.getElementById("hubProfileCardIconName"); if (cn) cn.textContent = "🦃 " + iconName + " — your main character";
         }
+        var dn = displayName();
+        var sn = document.getElementById("shellPlayerName"); if (sn) sn.textContent = dn;
+        var hn2 = document.getElementById("hubPlayerName"); if (hn2) hn2.textContent = dn;
+        var cn2 = document.getElementById("hubCardName"); if (cn2) cn2.textContent = dn;
         var L = accountLevel();
         var lv = document.getElementById("shellLevel");
         if (lv) lv.textContent = "Lv " + L + " · " + defenderRank(L);
@@ -15761,6 +15839,7 @@
         var nf2 = document.getElementById("hubNavProfileFace"); if (nf2) nf2.innerHTML = profileIconSvg(profileIcon);
         var sf2 = document.getElementById("hubSecProfileFace"); if (sf2) sf2.innerHTML = profileIconSvg(profileIcon);
         document.getElementById("hubPlayerId").textContent = "PLAYER ID · " + playerId;
+        var hsn = document.getElementById("hubStoryName"); if (hsn) hsn.textContent = displayName();
         document.getElementById("hubLevelLine").textContent = "Account Level " + L + " · " + defenderRank(L);
         var into = accountXp - xpForLevel(L), need = 100 * L;
         document.getElementById("hubXpFill").style.width = Math.round(into / need * 100) + "%";
@@ -15988,5 +16067,23 @@
       var bootPanel = document.getElementById("bootRecovery");
       if (bootPanel) bootPanel.hidden = true;
     </script>
+    <!-- v85 PLAYER PROFILES: first-run name gate + leaderboard initials prompt -->
+    <div class="name-gate" id="nameGate" hidden>
+      <div class="name-gate-card">
+        <h2 class="name-gate-title">🦃 WHO'S DEFENDING THE FARM?</h2>
+        <p class="name-gate-text">Make <b>your own player name</b> — this is your account on this device. Your coins, trophies, ranks and scores live under your name, and you start from zero and earn your own way up.</p>
+        <input class="name-gate-input" id="nameGateInput" type="text" maxlength="16" placeholder="Your player name" autocomplete="off" />
+        <button class="name-gate-btn" id="btnNameGateGo" type="button">▶ START MY ACCOUNT</button>
+      </div>
+    </div>
+    <div class="name-gate" id="initialsGate" hidden>
+      <div class="name-gate-card">
+        <h2 class="name-gate-title">🏆 NEW LEADERBOARD SCORE!</h2>
+        <p class="name-gate-text">Stamp your run with your 3-letter initials — that's how everybody knows the score is yours.</p>
+        <input class="name-gate-input initials-input" id="initialsInput" type="text" maxlength="3" placeholder="ABC" autocomplete="off" />
+        <button class="name-gate-btn" id="btnInitialsGo" type="button">✔ SAVE MY INITIALS</button>
+        <button class="name-gate-skip" id="btnInitialsSkip" type="button">Keep the ones from my name</button>
+      </div>
+    </div>
   </body>
 </html>
