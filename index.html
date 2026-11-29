@@ -3258,6 +3258,22 @@
       @media (min-width: 701px) {
         .feat-hero { width: min(100%, 520px, max(210px, calc((100dvh - 628px) * 1.9091))); }
       }
+      /* v86 — Luna's issue #8 HIGH (short landscape, e.g. 844x390):
+         the chapter column (.chapters-main) is a flex child of the
+         fixed overlay and was being SHRUNK (177px box, 400px of
+         content), so its content spilled past the box and the
+         scroller lost the end of it — the existing 112px bottom
+         padding (and any margin) never extended the scrollable area,
+         leaving START CHAPTER pinned under the fixed tab bar with
+         only 77px of scroll travel. Stopping the shrink in short
+         landscape restores the column's natural height, the normal
+         scroll math, and the padding that was already there.
+         Fix shape proposed by Claude; root cause measured in the
+         harness (scrollH 467 -> 763, START lands fully above the
+         tab bar, centre hit-test returns the button itself). */
+      @media (orientation: landscape) and (max-height: 500px) {
+        #menuOverlay .chapters-main { flex-shrink: 0; }
+      }
       @media (max-height: 720px) {
         .feat-objectives { display: none; }
         .feat-heading { margin-bottom: 4px; }
@@ -4236,7 +4252,7 @@
         <h2>The game didn't finish loading</h2>
         <p>Something on this device stopped the first screen from appearing. Your saved progress is still on this device — a reload usually clears it.</p>
         <p class="boot-note" id="bootCrumbLine" hidden></p>
-        <p class="boot-build" id="bootBuildStamp">BUILD v85 · NOV 28, 2026 · 9:43 PM EST</p>
+        <p class="boot-build" id="bootBuildStamp">BUILD v86 · NOV 28, 2026 · 9:59 PM EST</p>
         <button class="boot-btn" id="bootReloadBtn" type="button">↻ Reload Game</button>
         <button class="boot-btn danger" id="bootResetBtn" type="button">Erase save &amp; reload (last resort)</button>
         <p class="boot-note">Only erase the save if reloading doesn't help — erasing can't be undone.</p>
@@ -4295,7 +4311,7 @@
       <div class="splash-loading" aria-hidden="true"><i></i></div>
       <button class="splash-start" id="btnSplashStart" type="button">▶ TAP TO START</button>
       <p class="splash-ver">12 LEVELS · 12 BOSSES · ONE CRANBERRY CANNON</p>
-      <p class="splash-build" id="splashBuildStamp">BUILD v85 · NOV 28, 2026 · 9:43 PM EST</p>
+      <p class="splash-build" id="splashBuildStamp">BUILD v86 · NOV 28, 2026 · 9:59 PM EST</p>
       <!-- Transition breadcrumb readout: filled by the main script
            ONLY when the previous START never reached running
            gameplay — the surviving diagnostic from a dead start. -->
